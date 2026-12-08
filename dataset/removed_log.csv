@@ -1,0 +1,22 @@
+removed_path,original_upload,reason
+whiteboards/single/wb_b1_04.jpg,jnjnjnj.jpg,"low-res (516x387), web-like; condition already covered by wb_b1_03"
+whiteboards/single/wb_b1_05.jpg,knkn.jpg,"tiny (447x447), web-like; low light is better covered by wb_b3_05"
+documents/enhance_ocr_only/doc_b1_08.png,1794409500792_image.png,"rotated close-up with no page edges; mixed-language handwriting, hard transcript"
+documents/enhance_ocr_only/doc_b1_10.png,1794409515142_image.png,very short content; clean handwriting already covered by doc_b1_11
+documents/enhance_ocr_only/doc_b1_12.png,1794409535165_image.png,"math-heavy handwriting, painful transcript; same notebook and conditions as doc_b1_13"
+documents/enhance_ocr_only/doc_b1_19.png,1794409594003_image.png,mixed English/romanized Urdu with scribbles; transcript impractical
+documents/detection_set/doc_b1_20.png,1794409599866_image.png,"same notebook and conditions as doc_b1_18; mixed language, hard transcript"
+documents/detection_set/doc_b2_01.png,1794409928839_image.png,almost empty page; nothing to OCR; detection covered by doc_b2_03
+documents/detection_set/doc_b2_02.png,1794409935825_image.png,same bedsheet and rotated-page condition as doc_b2_03
+documents/stacked_ambiguous/doc_b2_06.png,1794409957227_image.png,assignment title page with name and enrollment number; duplicate of stacked-sheet case doc_b1_14
+documents/enhance_ocr_only/doc_b2_07.png,1794409961894_image.png,"near-duplicate of other assignment pages (math handwriting, ruled paper, cropped)"
+documents/enhance_ocr_only/doc_b2_11.png,1794409983339_image.png,"near-duplicate of other assignment pages (math handwriting, ruled paper, cropped)"
+documents/enhance_ocr_only/doc_b2_12.png,1794409987793_image.png,"near-duplicate of other assignment pages (math handwriting, ruled paper, cropped)"
+documents/enhance_ocr_only/doc_b2_13.png,1794409992422_image.png,"near-duplicate of other assignment pages (math handwriting, ruled paper, cropped)"
+doodles/doodle_b3_02.jpg,images.jpg,"low-res web/video frame, source unconfirmed; hand-in-frame case not worth the IP risk"
+whiteboards/single/wb_b3_03.jpg,WhatsApp_Image_2026-11-11_at_11_55_23_PM.jpeg,"phone screenshot with black bars, partial board, identifiable face; conditions covered by wb_b3_04"
+whiteboards/projector_overlay/wb_b3_09.jpg,WhatsApp_Image_2026-11-11_at_11_55_26_PM__6_.jpeg,large head hides ~30% of the board; redundant projector sample
+whiteboards/projector_overlay/wb_b3_10.jpg,WhatsApp_Image_2026-11-11_at_11_55_26_PM__7_.jpeg,partial close-up of projector corner; redundant with wb_b3_06 and wb_b3_07
+whiteboards/projector_overlay/wb_b3_12.jpg,WhatsApp_Image_2026-11-11_at_11_55_26_PM.jpeg,"identifiable people, teacher hand and university logo; privacy risk and heavy occlusion"
+whiteboards/single/wb_b3_16.png,1795261455163_image.png,same room and conditions as wb_b3_17 and wb_b3_20; head occlusion covered elsewhere
+whiteboards/single/wb_b3_19.png,1795261471176_image.png,"partial board, same room and conditions as wb_b3_18 and wb_b3_20"

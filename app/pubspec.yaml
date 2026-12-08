@@ -1,0 +1,35 @@
+name: scribbl
+description: "Scribbl — private, offline scanner. Scan it. Clean it. Play with it."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  camera: ^0.12.2
+  flutter:
+    sdk: flutter
+  get: ^4.7.3
+  get_storage: ^2.1.1
+  image: ^4.13.1
+  image_picker: ^1.2.4
+  intl: ^0.20.3
+  path_provider: ^2.1.6
+  pdf: ^3.13.1
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
