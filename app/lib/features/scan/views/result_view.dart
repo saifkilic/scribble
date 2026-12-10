@@ -91,6 +91,7 @@ class ResultView extends StatelessWidget {
               SwipeCompare(
                 beforeBytes: result.originalJpeg,
                 afterBytes: result.processedJpeg,
+                beforePageQuad: result.corners,
                 beforeLabel: 'Original',
                 afterLabel: 'Cleaned',
               ),

@@ -146,6 +146,7 @@ class _ScanTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final thumb = scan.thumbPath ?? scan.processedPath;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
       onTap: () => Get.toNamed(AppRoutes.detail, arguments: scan),
       child: Column(
@@ -154,9 +155,9 @@ class _ScanTile extends StatelessWidget {
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: AppColors.card,
+                color: isDark ? AppColors.chalkCard : AppColors.card,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.cardBorder),
+                border: Border.all(color: isDark ? AppColors.chalkBorder : AppColors.cardBorder),
               ),
               clipBehavior: Clip.antiAlias,
               child: Stack(

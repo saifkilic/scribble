@@ -2,14 +2,15 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../core/dip/geometry.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 
-/// Before/after comparison: drag the orange divider to reveal the clean result.
+/// Before/after comparison: drag the blush divider to reveal the clean result.
 ///
-/// The frame takes the original capture's aspect ratio and both images are
-/// fitted whole, so the cleaned page is never cropped or blown up past the
-/// original's size.
+/// The frame takes the original capture's aspect ratio. When [beforePageQuad]
+/// is given the cleaned page is drawn at the exact size the page has inside the
+/// original, so the result never looks blown up next to the photo it came from.
 class SwipeCompare extends StatefulWidget {
   const SwipeCompare({
     super.key,
@@ -17,6 +18,7 @@ class SwipeCompare extends StatefulWidget {
     this.afterBytes,
     this.beforeProvider,
     this.afterProvider,
+    this.beforePageQuad,
     this.beforeLabel = 'Before',
     this.afterLabel = 'After',
     this.height,
@@ -27,6 +29,9 @@ class SwipeCompare extends StatefulWidget {
   final Uint8List? afterBytes;
   final ImageProvider? beforeProvider;
   final ImageProvider? afterProvider;
+
+  /// Detected page outline, in pixels of the before image.
+  final Quad? beforePageQuad;
   final String beforeLabel;
   final String afterLabel;
   final double? height;
@@ -42,9 +47,13 @@ class SwipeCompare extends StatefulWidget {
 class _SwipeCompareState extends State<SwipeCompare> {
   double _position = 0.5;
 
-  double? _resolvedAspect;
-  ImageStream? _stream;
-  ImageStreamListener? _listener;
+  Size? _beforeSize;
+  Size? _afterSize;
+
+  ImageStream? _beforeStream;
+  ImageStream? _afterStream;
+  ImageStreamListener? _beforeListener;
+  ImageStreamListener? _afterListener;
 
   ImageProvider? get _before =>
       widget.beforeProvider ?? (widget.beforeBytes == null ? null : MemoryImage(widget.beforeBytes!));
@@ -55,7 +64,7 @@ class _SwipeCompareState extends State<SwipeCompare> {
   @override
   void initState() {
     super.initState();
-    _resolveAspect();
+    _resolveSizes();
   }
 
   @override
@@ -63,43 +72,62 @@ class _SwipeCompareState extends State<SwipeCompare> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.beforeBytes != widget.beforeBytes ||
         oldWidget.beforeProvider != widget.beforeProvider ||
-        oldWidget.aspectRatio != widget.aspectRatio) {
-      _resolveAspect();
+        oldWidget.afterBytes != widget.afterBytes ||
+        oldWidget.afterProvider != widget.afterProvider) {
+      _resolveSizes();
     }
   }
 
-  void _resolveAspect() {
-    _detachListener();
-    if (widget.aspectRatio != null) return;
-    final provider = _before;
+  void _resolveSizes() {
+    _detach();
+    _watch(_before, isBefore: true);
+    _watch(_after, isBefore: false);
+  }
+
+  void _watch(ImageProvider? provider, {required bool isBefore}) {
     if (provider == null) return;
     final stream = provider.resolve(const ImageConfiguration());
     final listener = ImageStreamListener(
       (info, synchronousCall) {
         if (!mounted) return;
-        final ratio = info.image.width / info.image.height;
-        if (!ratio.isFinite || ratio <= 0) return;
-        if ((_resolvedAspect ?? 0) - ratio.abs() < 0.001) return;
-        setState(() => _resolvedAspect = ratio);
+        final size = Size(info.image.width.toDouble(), info.image.height.toDouble());
+        if (isBefore ? _beforeSize == size : _afterSize == size) return;
+        setState(() {
+          if (isBefore) {
+            _beforeSize = size;
+          } else {
+            _afterSize = size;
+          }
+        });
       },
       onError: (error, stackTrace) {},
     );
     stream.addListener(listener);
-    _stream = stream;
-    _listener = listener;
+    if (isBefore) {
+      _beforeStream = stream;
+      _beforeListener = listener;
+    } else {
+      _afterStream = stream;
+      _afterListener = listener;
+    }
   }
 
-  void _detachListener() {
-    final stream = _stream;
-    final listener = _listener;
-    if (stream != null && listener != null) stream.removeListener(listener);
-    _stream = null;
-    _listener = null;
+  void _detach() {
+    final beforeStream = _beforeStream;
+    final beforeListener = _beforeListener;
+    if (beforeStream != null && beforeListener != null) beforeStream.removeListener(beforeListener);
+    final afterStream = _afterStream;
+    final afterListener = _afterListener;
+    if (afterStream != null && afterListener != null) afterStream.removeListener(afterListener);
+    _beforeStream = null;
+    _beforeListener = null;
+    _afterStream = null;
+    _afterListener = null;
   }
 
   @override
   void dispose() {
-    _detachListener();
+    _detach();
     super.dispose();
   }
 
@@ -109,8 +137,12 @@ class _SwipeCompareState extends State<SwipeCompare> {
     final backdrop = isDark ? AppColors.chalkCard : AppColors.ink.withValues(alpha: 0.04);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final ratio = (widget.aspectRatio ?? _resolvedAspect ?? 0.75).clamp(0.3, 3.0);
+        final beforeSize = _beforeSize;
+        final ratio = (widget.aspectRatio ??
+                (beforeSize == null ? 0.75 : beforeSize.width / beforeSize.height))
+            .clamp(0.3, 3.0);
         final height = widget.height ?? constraints.maxWidth / ratio;
+        final pageRect = _pageRect(constraints.maxWidth, height);
         return SizedBox(
           height: height,
           child: ClipRRect(
@@ -132,9 +164,15 @@ class _SwipeCompareState extends State<SwipeCompare> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    // Both sides are fitted whole so the page is shown at its
-                    // true size instead of being scaled up to fill the frame.
-                    if (_after != null) Image(image: _after!, fit: BoxFit.contain),
+                    // The cleaned page keeps the size it has inside the photo.
+                    if (_after != null)
+                      if (pageRect == null)
+                        Image(image: _after!, fit: BoxFit.contain)
+                      else
+                        Positioned.fromRect(
+                          rect: pageRect,
+                          child: Image(image: _after!, fit: BoxFit.fill),
+                        ),
                     if (_before != null)
                       ClipRect(
                         clipper: _LeftClipper(_position),
@@ -144,7 +182,7 @@ class _SwipeCompareState extends State<SwipeCompare> {
                       left: constraints.maxWidth * _position - 1,
                       top: 0,
                       bottom: 0,
-                      child: Container(width: 3, color: AppColors.blush),
+                      child: Container(width: 2.5, color: AppColors.blush),
                     ),
                     Positioned(
                       left: constraints.maxWidth * _position - 22,
@@ -178,6 +216,31 @@ class _SwipeCompareState extends State<SwipeCompare> {
         );
       },
     );
+  }
+
+  /// Where the detected page sits inside the frame, or null without a quad.
+  Rect? _pageRect(double frameWidth, double frameHeight) {
+    final quad = widget.beforePageQuad;
+    final beforeSize = _beforeSize;
+    if (quad == null || beforeSize == null) return null;
+    if (beforeSize.width <= 0 || beforeSize.height <= 0) return null;
+
+    var minX = double.infinity;
+    var minY = double.infinity;
+    var maxX = -double.infinity;
+    var maxY = -double.infinity;
+    for (final corner in quad.corners) {
+      minX = corner.x < minX ? corner.x : minX;
+      minY = corner.y < minY ? corner.y : minY;
+      maxX = corner.x > maxX ? corner.x : maxX;
+      maxY = corner.y > maxY ? corner.y : maxY;
+    }
+    final left = (minX / beforeSize.width).clamp(0.0, 1.0) * frameWidth;
+    final top = (minY / beforeSize.height).clamp(0.0, 1.0) * frameHeight;
+    final right = (maxX / beforeSize.width).clamp(0.0, 1.0) * frameWidth;
+    final bottom = (maxY / beforeSize.height).clamp(0.0, 1.0) * frameHeight;
+    if (right - left < 8 || bottom - top < 8) return null;
+    return Rect.fromLTRB(left, top, right, bottom);
   }
 
   Widget _label(String text, {bool filled = false}) => Container(

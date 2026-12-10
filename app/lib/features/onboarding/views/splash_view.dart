@@ -22,8 +22,9 @@ class _SplashViewState extends State<SplashView> {
   @override
   void initState() {
     super.initState();
-    // Pre-warm the pipeline isolate while the splash is on screen.
-    Timer(const Duration(milliseconds: 900), _continue);
+    // This screen is the first thing every launch shows, for new and returning
+    // users alike; it holds long enough to read, then hands over.
+    Timer(const Duration(milliseconds: 1400), _continue);
   }
 
   void _continue() {
@@ -62,14 +63,7 @@ class _SplashViewState extends State<SplashView> {
                 ],
               ),
               // The blush stroke under the wordmark, drawn as one pen line.
-              Container(
-                height: 5,
-                width: 176,
-                decoration: BoxDecoration(
-                  color: AppColors.blush,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-              ),
+              const _WaveUnderline(width: 186, color: AppColors.blush),
               const SizedBox(height: 28),
               Text(
                 AppConstants.tagline,
@@ -100,4 +94,52 @@ class _SplashViewState extends State<SplashView> {
       ),
     );
   }
+}
+
+/// The hand-drawn wavy line under the wordmark in the reference screens.
+class _WaveUnderline extends StatelessWidget {
+  const _WaveUnderline({required this.width, required this.color});
+
+  final double width;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: width,
+      height: 10,
+      child: CustomPaint(painter: _WavePainter(color)),
+    );
+  }
+}
+
+class _WavePainter extends CustomPainter {
+  _WavePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    const waves = 3;
+    final step = (size.width - 4) / waves;
+    final high = size.height * 0.18;
+    final low = size.height * 0.82;
+    final path = Path()..moveTo(2, low);
+    for (var i = 0; i < waves; i++) {
+      final start = 2 + step * i;
+      path.quadraticBezierTo(start + step * 0.25, high, start + step * 0.5, low);
+      path.quadraticBezierTo(start + step * 0.75, high, start + step, low);
+    }
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(_WavePainter oldDelegate) => oldDelegate.color != color;
 }

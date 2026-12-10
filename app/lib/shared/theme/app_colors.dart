@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 /// The palette taken from `docs/Scribbl, first screens.pdf`.
 ///
 /// The PDF is the source of truth: a light lavender screen, ink text, a deep
-/// berry primary, a blush secondary for progress and highlights, and a plum
-/// "chalkboard" dark theme. Green, red and amber are status colours only and
-/// always travel with an icon.
+/// berry primary, a blush secondary for progress and highlights, and a black
+/// dark theme that keeps the same berry accent. Green, red and amber are status
+/// colours only and always travel with an icon.
 abstract final class AppColors {
   // Screen (light)
   static const Color paper = Color(0xFFF1EDF2);
@@ -40,12 +40,12 @@ abstract final class AppColors {
   static const Color warningSoft = Color(0xFFFDF0DA);
   static const Color info = Color(0xFF2F5BEA);
 
-  // Chalkboard (dark)
-  static const Color chalkboard = Color(0xFF3A2144);
-  static const Color chalkCard = Color(0xFF4A2B53);
-  static const Color chalkBorder = Color(0xFF5C3964);
+  // Dark theme: black background, near-black cards, the same berry accent.
+  static const Color chalkboard = Color(0xFF000000);
+  static const Color chalkCard = Color(0xFF141414);
+  static const Color chalkBorder = Color(0xFF2C2C2C);
   static const Color chalkText = Color(0xFFF6F1F6);
-  static const Color chalkSecondary = Color(0xFFC4B9C7);
+  static const Color chalkSecondary = Color(0xFFA8A1AD);
   static const Color chalkSuccess = Color(0xFF4CC38A);
   static const Color chalkError = Color(0xFFFF7A8E);
 

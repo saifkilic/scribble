@@ -327,7 +327,12 @@ class _Controls extends StatelessWidget {
             );
           }),
           const SizedBox(height: 6),
-          Obx(() => _ModeSwitcher(controller: controller, mode: controller.mode.value)),
+          // A batch is pages only: Create and Board have their own flow.
+          Obx(
+            () => controller.batch.value
+                ? const SizedBox.shrink()
+                : _ModeSwitcher(controller: controller, mode: controller.mode.value),
+          ),
           const SizedBox(height: 10),
           Row(
             children: [

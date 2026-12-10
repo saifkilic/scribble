@@ -32,7 +32,7 @@ class SettingsView extends StatelessWidget {
                     segments: const [
                       ButtonSegment(value: ThemeMode.system, label: Text('System')),
                       ButtonSegment(value: ThemeMode.light, label: Text('Light')),
-                      ButtonSegment(value: ThemeMode.dark, label: Text('Chalkboard')),
+                      ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
                     ],
                     selected: {controller.themeMode.value},
                     showSelectedIcon: false,
@@ -40,7 +40,7 @@ class SettingsView extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'The chalkboard theme is the dark palette from the design system.',
+                    'Dark uses a black background with the same berry accent.',
                     style: AppType.caption(AppColors.inkSecondary),
                   ),
                 ],
