@@ -51,7 +51,7 @@ class ResultView extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.error_outline, color: AppColors.error, size: 40),
+                Icon(Icons.error_outline, color: context.col.danger, size: 40),
                 const SizedBox(height: 12),
                 Text(error, textAlign: TextAlign.center, style: AppType.body(15)),
                 const SizedBox(height: 16),
@@ -73,9 +73,9 @@ class ResultView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(color: AppColors.berry, strokeWidth: 2.5),
+            CircularProgressIndicator(color: context.col.primary, strokeWidth: 2.5),
             const SizedBox(height: 16),
-            Text(controller.status.value, style: AppType.caption(AppColors.inkSecondary)),
+            Text(controller.status.value, style: AppType.caption(context.col.secondary)),
           ],
         ),
       );
@@ -135,7 +135,7 @@ class ResultView extends StatelessWidget {
                         child: CircularProgressIndicator(strokeWidth: 2.2),
                       ),
                       const SizedBox(width: 12),
-                      Text(controller.status.value, style: AppType.caption(AppColors.ink)),
+                      Text(controller.status.value, style: AppType.caption(context.col.ink)),
                     ],
                   ),
                 ),
@@ -193,12 +193,12 @@ class _ScoreChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.berrySoft,
+        color: context.col.primarySoft,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
         '${quality.total} · ${quality.grade}',
-        style: AppType.body(13, color: AppColors.ink, weight: 600),
+        style: AppType.body(13, color: context.col.primary, weight: 600),
       ),
     );
   }
@@ -211,8 +211,7 @@ class _QualityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark ? AppColors.chalkSecondary : AppColors.inkSecondary;
+    final secondary = context.col.secondary;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,12 +230,12 @@ class _QualityCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: AppColors.berrySoft,
+                        color: context.col.primarySoft,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
                         '+${quality.xp} XP',
-                        style: AppType.body(12, color: AppColors.ink, weight: 600),
+                        style: AppType.body(12, color: context.col.primary, weight: 600),
                       ),
                     ),
                   ],
@@ -248,9 +247,9 @@ class _QualityCard extends StatelessWidget {
           Row(
             children: [
               _QualityStat(label: 'Sharpness', value: quality.sharpness),
-              _StatDivider(color: AppColors.divider),
+              _StatDivider(color: context.col.divider),
               _QualityStat(label: 'Lighting', value: quality.lighting),
-              _StatDivider(color: AppColors.divider),
+              _StatDivider(color: context.col.divider),
               _QualityStat(label: 'Edges', value: quality.corners),
             ],
           ),
@@ -270,11 +269,10 @@ class _QualityStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Expanded(
       child: Column(
         children: [
-          Text(label, style: AppType.caption(isDark ? AppColors.chalkSecondary : AppColors.inkSecondary)),
+          Text(label, style: AppType.caption(context.col.secondary)),
           const SizedBox(height: 3),
           Text('${value.round()}', style: AppType.number(20)),
         ],
@@ -305,11 +303,9 @@ class _BarAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final pal = context.col;
     final enabled = onTap != null;
-    final color = enabled
-        ? (isDark ? AppColors.chalkText : AppColors.ink)
-        : (isDark ? AppColors.chalkSecondary : AppColors.inkSecondary.withValues(alpha: 0.4));
+    final color = enabled ? pal.ink : pal.secondary.withValues(alpha: 0.4);
     return SizedBox(
       width: 58,
       height: 62,
@@ -323,11 +319,9 @@ class _BarAction extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: isDark ? AppColors.chalkCard : AppColors.card,
+                color: pal.card,
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: isDark ? AppColors.chalkBorder : AppColors.cardBorder,
-                ),
+                border: Border.all(color: pal.border),
               ),
               child: Icon(icon, size: 19, color: color),
             ),

@@ -87,7 +87,7 @@ class _AdjustCornersViewState extends State<AdjustCornersView> {
         actions: [
           TextButton(
             onPressed: bytes == null ? null : _reset,
-            child: Text('Reset', style: AppType.body(14, color: AppColors.berry, weight: 600)),
+            child: Text('Reset', style: AppType.body(14, color: context.col.primary, weight: 600)),
           ),
         ],
       ),
@@ -99,7 +99,7 @@ class _AdjustCornersViewState extends State<AdjustCornersView> {
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
                   child: Text(
                     'Drag each handle onto a corner of the page.',
-                    style: AppType.body(14, color: AppColors.inkSecondary),
+                    style: AppType.body(14, color: context.col.secondary),
                   ),
                 ),
                 Expanded(

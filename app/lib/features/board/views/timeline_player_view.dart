@@ -69,7 +69,7 @@ class _TimelinePlayerViewState extends State<TimelinePlayerView> {
               child: Text(
                 'No snapshots yet. Capture the board from the camera to start the story.',
                 textAlign: TextAlign.center,
-                style: AppType.body(15, color: AppColors.inkSecondary),
+                style: AppType.body(15, color: context.col.secondary),
               ),
             ),
           );
@@ -142,7 +142,7 @@ class _TimelinePlayerViewState extends State<TimelinePlayerView> {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
-                                  color: selected ? AppColors.berry : Colors.transparent,
+                                  color: selected ? context.col.primary : Colors.transparent,
                                   width: 2,
                                 ),
                               ),
@@ -151,8 +151,9 @@ class _TimelinePlayerViewState extends State<TimelinePlayerView> {
                                 child: Image.file(
                                   File(thumb.imagePath),
                                   fit: BoxFit.cover,
+                                  cacheWidth: 160,
                                   errorBuilder: (context, error, stack) => Container(
-                                    color: AppColors.berrySoft,
+                                    color: context.col.primarySoft,
                                     child: const Icon(Icons.broken_image_outlined, size: 16),
                                   ),
                                 ),
@@ -171,7 +172,7 @@ class _TimelinePlayerViewState extends State<TimelinePlayerView> {
                             onPressed: () => _togglePlay(session),
                             icon: Icon(
                               _timer == null ? Icons.play_circle_outline : Icons.stop_circle_outlined,
-                              color: AppColors.berry,
+                              color: context.col.primary,
                               size: 30,
                             ),
                           ),
@@ -179,7 +180,7 @@ class _TimelinePlayerViewState extends State<TimelinePlayerView> {
                           Expanded(
                             child: Text(
                               '+${shot.addedCount} added · ${shot.erasedCount} erased',
-                              style: AppType.body(13, color: AppColors.inkSecondary),
+                              style: AppType.body(13, color: context.col.secondary),
                             ),
                           ),
                           if (diffPath != null)
@@ -187,7 +188,7 @@ class _TimelinePlayerViewState extends State<TimelinePlayerView> {
                               onPressed: () => setState(() => _showDiff = !_showDiff),
                               child: Text(
                                 _showDiff ? 'Hide changes' : 'Show changes',
-                                style: AppType.body(13, color: AppColors.berry, weight: 600),
+                                style: AppType.body(13, color: context.col.primary, weight: 600),
                               ),
                             ),
                         ],

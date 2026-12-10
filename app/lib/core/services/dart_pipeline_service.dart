@@ -9,6 +9,7 @@ import '../dip/detect.dart';
 import '../dip/geometry.dart';
 import '../dip/pipeline.dart';
 import '../models/enums.dart';
+import '../models/luma_frame.dart';
 import '../models/pipeline_stage.dart';
 import '../models/quality_report.dart';
 import 'image_pipeline_service.dart';
@@ -87,30 +88,40 @@ class DartPipelineService implements ImagePipelineService {
     );
   }
 
+  /// Live detection runs in a worker isolate, so the camera preview and the
+  /// rest of the screen keep their frames while a page is found.
   @override
-  Future<LiveDetection> detectLive(Uint8List encodedFrame) async {
-    final frame = img.decodeImage(encodedFrame);
-    if (frame == null) return const LiveDetection.none();
-    const detector = PageDetector();
-    final detection = detector.detect(frame);
-    final quad = detection.quad;
-    if (quad == null) {
-      return LiveDetection(
-        corners: null,
-        confidence: 0,
-        frameWidth: detection.frameWidth,
-        frameHeight: detection.frameHeight,
-        sharpness: detector.frameSharpness(frame),
-      );
-    }
-    return LiveDetection(
-      corners: quad,
-      confidence: detection.confidence,
-      frameWidth: detection.frameWidth,
-      frameHeight: detection.frameHeight,
-      sharpness: detector.frameSharpness(frame),
-    );
+  Future<LiveDetection> detectLive(LumaFrame frame) async {
+    if (frame.width < 8 || frame.height < 8) return const LiveDetection.none();
+    final payload = <String, Object>{
+      'luma': frame.bytes,
+      'width': frame.width,
+      'height': frame.height,
+    };
+    return Isolate.run(() => _isolateDetect(payload));
   }
+}
+
+/// Brightness-only frame -> corners. Top-level, so it can run in an isolate.
+LiveDetection _isolateDetect(Map<String, Object> payload) {
+  const detector = PageDetector();
+  final width = payload['width']! as int;
+  final height = payload['height']! as int;
+  final luma = payload['luma']! as Uint8List;
+  final image = img.Image.fromBytes(
+    width: width,
+    height: height,
+    bytes: luma.buffer,
+    numChannels: 1,
+  );
+  final detection = detector.detect(image, withEdgePreview: false);
+  return LiveDetection(
+    corners: detection.quad,
+    confidence: detection.confidence,
+    frameWidth: detection.frameWidth,
+    frameHeight: detection.frameHeight,
+    sharpness: detector.frameSharpness(image),
+  );
 }
 
 /// Encodes an X-Ray stage image at inspection size.

@@ -22,8 +22,8 @@ class DetectionResult {
   final int frameWidth;
   final int frameHeight;
 
-  /// Edge map, for X-Ray Mode and debugging.
-  final img.Image edgeImage;
+  /// Edge map, for X-Ray Mode and debugging. Null when the caller skips it.
+  final img.Image? edgeImage;
 
   bool get found => quad != null;
 
@@ -50,7 +50,11 @@ class DetectionResult {
 class PageDetector {
   const PageDetector();
 
-  DetectionResult detect(img.Image frame, {int longSide = PipelineParams.detectLongSide}) {
+  DetectionResult detect(
+    img.Image frame, {
+    int longSide = PipelineParams.detectLongSide,
+    bool withEdgePreview = true,
+  }) {
     final downscaled = _downscale(frame, longSide);
     final luma = lumaPlane(downscaled);
     final w = luma.width;
@@ -113,7 +117,7 @@ class PageDetector {
       confidence: confidence,
       frameWidth: w,
       frameHeight: h,
-      edgeImage: _edgePreview(magnitude, w, h),
+      edgeImage: withEdgePreview ? _edgePreview(magnitude, w, h) : null,
     );
   }
 

@@ -8,9 +8,8 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/services/settings_service.dart';
 import '../../../shared/theme/app_colors.dart';
 import '../../../shared/theme/app_typography.dart';
-import '../../../shared/widgets/squig.dart';
 
-/// Brand moment under one second, while the app warms up.
+/// Brand moment under two seconds, while the app warms up.
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
 
@@ -24,7 +23,7 @@ class _SplashViewState extends State<SplashView> {
     super.initState();
     // This screen is the first thing every launch shows, for new and returning
     // users alike; it holds long enough to read, then hands over.
-    Timer(const Duration(milliseconds: 1400), _continue);
+    Timer(const Duration(milliseconds: 900), _continue);
   }
 
   void _continue() {
@@ -35,56 +34,38 @@ class _SplashViewState extends State<SplashView> {
 
   @override
   Widget build(BuildContext context) {
+    final col = context.col;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: isDark ? AppColors.chalkboard : AppColors.paper,
+      backgroundColor: col.paper,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32),
           child: Column(
             children: [
               const Spacer(flex: 3),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    AppConstants.appName,
-                    style: AppType.display(64, color: isDark ? AppColors.chalkText : AppColors.ink),
-                  ),
-                  Transform.translate(
-                    offset: const Offset(-6, -6),
-                    child: Squig(
-                      mood: SquigMood.happy,
-                      size: 62,
-                      color: isDark ? AppColors.chalkText : AppColors.ink,
-                    ),
-                  ),
-                ],
+              _Doodle(size: 104, tint: isDark ? col.ink : null),
+              const SizedBox(height: 6),
+              Text(
+                AppConstants.appName,
+                // The only hand-written text in the app.
+                style: AppType.hand(72, color: col.ink),
               ),
-              // The blush stroke under the wordmark, drawn as one pen line.
-              const _WaveUnderline(width: 186, color: AppColors.blush),
-              const SizedBox(height: 28),
+              // The crimson stroke under the wordmark, drawn as one pen line.
+              _WaveUnderline(width: 200, color: col.accent),
+              const SizedBox(height: 24),
               Text(
                 AppConstants.tagline,
-                style: AppType.body(16, color: isDark ? AppColors.chalkSecondary : AppColors.inkSecondary),
+                textAlign: TextAlign.center,
+                style: AppType.body(16, color: col.secondary),
               ),
               const Spacer(flex: 4),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.lock_outline,
-                    size: 14,
-                    color: isDark ? AppColors.chalkSecondary : AppColors.inkSecondary,
-                  ),
+                  Icon(Icons.lock_outline, size: 14, color: col.secondary),
                   const SizedBox(width: 6),
-                  Text(
-                    AppConstants.privacyLine,
-                    style: AppType.caption(
-                      isDark ? AppColors.chalkSecondary : AppColors.inkSecondary,
-                    ),
-                  ),
+                  Text(AppConstants.privacyLine, style: AppType.caption(col.secondary)),
                 ],
               ),
               const SizedBox(height: 24),
@@ -92,6 +73,32 @@ class _SplashViewState extends State<SplashView> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The doodle mascot from the brand art.
+class _Doodle extends StatelessWidget {
+  const _Doodle({required this.size, this.tint});
+
+  final double size;
+
+  /// In dark mode the black line art is repainted in the text colour.
+  final Color? tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final image = Image.asset(
+      'assets/mascot/doodle.png',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+    );
+    if (tint == null) return image;
+    return ColorFiltered(
+      colorFilter: ColorFilter.mode(tint!, BlendMode.srcIn),
+      child: image,
     );
   }
 }

@@ -63,7 +63,7 @@ class _PermissionViewState extends State<PermissionView> {
               Text(
                 'To find and flatten pages. Photos are processed on your phone and never uploaded.',
                 textAlign: TextAlign.center,
-                style: AppType.body(15, color: AppColors.inkSecondary),
+                style: AppType.body(15, color: context.col.secondary),
               ),
               const SizedBox(height: 28),
               const _ReassuranceRow(icon: Icons.wifi_off, label: 'Works offline'),
@@ -83,7 +83,7 @@ class _PermissionViewState extends State<PermissionView> {
                 onPressed: _importInstead,
                 child: Text(
                   'Not now, import from gallery instead',
-                  style: AppType.body(14, color: AppColors.inkSecondary, weight: 600),
+                  style: AppType.body(14, color: context.col.secondary, weight: 600),
                 ),
               ),
               if (camera.availability.value == CameraAvailability.permissionDenied) ...[
@@ -91,7 +91,7 @@ class _PermissionViewState extends State<PermissionView> {
                 Text(
                   'Camera is off. Turn camera access on in Settings to scan.',
                   textAlign: TextAlign.center,
-                  style: AppType.caption(AppColors.error),
+                  style: AppType.caption(context.col.danger),
                 ),
               ],
             ],
@@ -117,11 +117,11 @@ class _ReassuranceRow extends StatelessWidget {
           Container(
             width: 38,
             height: 38,
-            decoration: const BoxDecoration(
-              color: AppColors.berrySoft,
+            decoration: BoxDecoration(
+              color: context.col.primarySoft,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, size: 18, color: AppColors.berry),
+            child: Icon(icon, size: 18, color: context.col.primary),
           ),
           const SizedBox(width: 14),
           Expanded(child: Text(label, style: AppType.body(15))),

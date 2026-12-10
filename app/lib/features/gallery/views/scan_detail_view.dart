@@ -87,7 +87,10 @@ class _ScanDetailViewState extends State<ScanDetailView> {
         content: const Text('The page and its pipeline steps are removed from this phone.'),
         actions: [
           TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Keep')),
-          TextButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Delete')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text('Delete', style: TextStyle(color: context.col.danger)),
+          ),
         ],
       ),
     );
@@ -152,7 +155,7 @@ class _ScanDetailViewState extends State<ScanDetailView> {
                   const SizedBox(height: 4),
                   Text(
                     scan.quality!.tip,
-                    style: AppType.caption(AppColors.inkSecondary),
+                    style: AppType.caption(context.col.secondary),
                   ),
                 ],
               ],
@@ -165,7 +168,7 @@ class _ScanDetailViewState extends State<ScanDetailView> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.text_snippet_outlined, size: 18, color: AppColors.berry),
+                    Icon(Icons.text_snippet_outlined, size: 18, color: context.col.primary),
                     const SizedBox(width: 8),
                     Text('Text', style: AppType.label()),
                   ],
@@ -175,7 +178,7 @@ class _ScanDetailViewState extends State<ScanDetailView> {
                   scan.ocrText.trim().isEmpty
                       ? 'No text layer yet. On-device text recognition is not wired up in this build.'
                       : scan.ocrText,
-                  style: AppType.body(14, color: AppColors.inkSecondary),
+                  style: AppType.body(14, color: context.col.secondary),
                   maxLines: 8,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -188,7 +191,7 @@ class _ScanDetailViewState extends State<ScanDetailView> {
               onTap: () => Get.toNamed(AppRoutes.xray, arguments: {'scan': scan}),
               child: Row(
                 children: [
-                  const Icon(Icons.visibility_outlined, color: AppColors.berry, size: 22),
+                  Icon(Icons.visibility_outlined, color: context.col.primary, size: 22),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -198,12 +201,12 @@ class _ScanDetailViewState extends State<ScanDetailView> {
                         const SizedBox(height: 2),
                         Text(
                           'Revisit the ${scan.stages.length} steps behind this page.',
-                          style: AppType.caption(AppColors.inkSecondary),
+                          style: AppType.caption(context.col.secondary),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(Icons.chevron_right, color: AppColors.inkSecondary),
+                  Icon(Icons.chevron_right, color: context.col.secondary),
                 ],
               ),
             ),
@@ -233,7 +236,7 @@ class _InfoRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: AppType.caption(AppColors.inkSecondary))),
+          Expanded(child: Text(label, style: AppType.caption(context.col.secondary))),
           Text(value, style: AppType.body(13, weight: 500)),
         ],
       ),

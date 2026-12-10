@@ -23,7 +23,7 @@ class Squig extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lineColor = color ?? AppColors.ink;
+    final lineColor = color ?? context.col.ink;
     return SizedBox(
       width: size,
       height: size,

@@ -17,8 +17,7 @@ class StartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark ? AppColors.chalkSecondary : AppColors.inkSecondary;
+    final secondary = context.col.secondary;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -90,8 +89,7 @@ class _FlowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark ? AppColors.chalkSecondary : AppColors.inkSecondary;
+    final secondary = context.col.secondary;
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.all(18),
@@ -100,8 +98,8 @@ class _FlowCard extends StatelessWidget {
           Container(
             width: 52,
             height: 52,
-            decoration: const BoxDecoration(color: AppColors.berrySoft, shape: BoxShape.circle),
-            child: Icon(icon, size: 24, color: AppColors.berry),
+            decoration: BoxDecoration(color: context.col.primarySoft, shape: BoxShape.circle),
+            child: Icon(icon, size: 24, color: context.col.primary),
           ),
           const SizedBox(width: 16),
           Expanded(

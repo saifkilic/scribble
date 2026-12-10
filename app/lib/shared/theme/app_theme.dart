@@ -33,7 +33,7 @@ abstract final class AppTheme {
         elevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.ink, size: 22),
-        titleTextStyle: AppType.display(27),
+        titleTextStyle: AppType.display(27, color: AppColors.ink),
       ),
       tabBarTheme: const TabBarThemeData(
         labelColor: AppColors.ink,
@@ -74,7 +74,7 @@ abstract final class AppTheme {
         thumbColor: const WidgetStatePropertyAll(Colors.white),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
         trackColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? AppColors.berry : AppColors.berrySoft,
+          (states) => states.contains(WidgetState.selected) ? AppColors.berry : AppColors.pill,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -98,7 +98,7 @@ abstract final class AppTheme {
   static ThemeData dark() {
     const scheme = ColorScheme(
       brightness: Brightness.dark,
-      primary: AppColors.berry,
+      primary: AppColors.berryDark,
       onPrimary: Colors.white,
       secondary: AppColors.chalkText,
       onSecondary: AppColors.chalkboard,
@@ -115,7 +115,7 @@ abstract final class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.chalkboard,
       canvasColor: AppColors.chalkboard,
-      dividerColor: AppColors.chalkBorder,
+      dividerColor: AppColors.chalkVariant,
       textTheme: _textTheme(AppColors.chalkText, AppColors.chalkSecondary),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.chalkboard,
@@ -128,30 +128,43 @@ abstract final class AppTheme {
       tabBarTheme: const TabBarThemeData(
         labelColor: AppColors.chalkText,
         unselectedLabelColor: AppColors.chalkSecondary,
-        indicatorColor: AppColors.blush,
+        indicatorColor: AppColors.blushDark,
         indicatorSize: TabBarIndicatorSize.label,
         dividerColor: Colors.transparent,
         labelStyle: TextStyle(fontFamily: AppType.sans, fontSize: 14, fontWeight: FontWeight.w600),
         unselectedLabelStyle: TextStyle(fontFamily: AppType.sans, fontSize: 14),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) =>
+                states.contains(WidgetState.selected) ? AppColors.berryDark : AppColors.chalkVariant,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? Colors.white : AppColors.chalkText,
+          ),
+          side: const WidgetStatePropertyAll(BorderSide(color: Colors.transparent)),
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.chalkText,
         contentTextStyle: AppType.body(14, color: AppColors.chalkboard),
         behavior: SnackBarBehavior.floating,
         shape: const StadiumBorder(),
+        insetPadding: const EdgeInsets.all(16),
       ),
       sliderTheme: SliderThemeData(
         trackHeight: 4,
-        activeTrackColor: AppColors.blush,
-        inactiveTrackColor: AppColors.chalkBorder,
+        activeTrackColor: AppColors.blushDark,
+        inactiveTrackColor: AppColors.chalkVariant,
         thumbColor: AppColors.chalkText,
-        overlayColor: AppColors.chalkBorder,
+        overlayColor: AppColors.chalkVariant,
         thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 9),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.blush,
-          textStyle: AppType.body(15, color: AppColors.blush, weight: 600),
+          foregroundColor: AppColors.berryDark,
+          textStyle: AppType.body(15, color: AppColors.berryDark, weight: 600),
         ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
@@ -168,7 +181,7 @@ abstract final class AppTheme {
         thumbColor: const WidgetStatePropertyAll(Colors.white),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
         trackColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? AppColors.berry : AppColors.chalkBorder,
+          (states) => states.contains(WidgetState.selected) ? AppColors.berryDark : AppColors.chalkVariant,
         ),
       ),
     );

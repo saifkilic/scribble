@@ -56,7 +56,7 @@ class PrivacyView extends StatelessWidget {
           Text(
             'Scribbl is a scanner that works entirely offline. This page is the whole policy.',
             textAlign: TextAlign.center,
-            style: AppType.body(14, color: AppColors.inkSecondary),
+            style: AppType.body(14, color: context.col.secondary),
           ),
           const SizedBox(height: 20),
           for (final (icon, title, body) in _points)
@@ -66,7 +66,7 @@ class PrivacyView extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(icon, size: 20, color: AppColors.berry),
+                    Icon(icon, size: 20, color: context.col.primary),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -74,7 +74,7 @@ class PrivacyView extends StatelessWidget {
                         children: [
                           Text(title, style: AppType.label()),
                           const SizedBox(height: 4),
-                          Text(body, style: AppType.body(13, color: AppColors.inkSecondary)),
+                          Text(body, style: AppType.body(13, color: context.col.secondary)),
                         ],
                       ),
                     ),

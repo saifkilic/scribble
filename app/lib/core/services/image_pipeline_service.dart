@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import '../dip/geometry.dart';
 import '../models/enums.dart';
+import '../models/luma_frame.dart';
 import '../models/pipeline_stage.dart';
 import '../models/quality_report.dart';
 
@@ -112,5 +113,7 @@ abstract interface class ImagePipelineService {
   Future<BoardDiffResult> compareBoards(Uint8List baseBytes, Uint8List nextBytes);
 
   /// One live-preview frame -> detected corners (fast path, small frames only).
-  Future<LiveDetection> detectLive(Uint8List encodedFrame);
+  ///
+  /// Takes brightness-only [LumaFrame] data: no JPEG round trip is needed.
+  Future<LiveDetection> detectLive(LumaFrame frame);
 }

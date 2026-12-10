@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:get/get.dart';
@@ -74,7 +75,7 @@ class StorageService extends GetxService {
     final thumb = File('${directory.path}/thumb.jpg');
     await original.writeAsBytes(result.originalJpeg);
     await processed.writeAsBytes(result.processedJpeg);
-    await thumb.writeAsBytes(_thumbnail(result.processedJpeg));
+    await thumb.writeAsBytes(await Isolate.run(() => _thumbnail(result.processedJpeg)));
 
     final stageDirectory = Directory('${directory.path}/stages');
     await _ensure(stageDirectory);
@@ -304,16 +305,6 @@ class StorageService extends GetxService {
     await _ensure(Directory(_exportsPath));
   }
 
-  Uint8List _thumbnail(Uint8List jpegBytes) {
-    final decoded = img.decodeImage(jpegBytes);
-    if (decoded == null) return jpegBytes;
-    final thumb = img.copyResize(
-      decoded,
-      width: decoded.width >= decoded.height ? 360 : (360 * decoded.width / decoded.height).round(),
-    );
-    return img.encodeJpg(thumb, quality: 80);
-  }
-
   String _stageKey(String stageName) => switch (stageName) {
         'Edges' => 'edges',
         'Corners' => 'corners',
@@ -321,4 +312,18 @@ class StorageService extends GetxService {
         'Shadow map' => 'shadow_map',
         _ => 'final',
       };
+}
+
+/// Decodes, shrinks and re-encodes one page as a grid thumbnail.
+///
+/// Top-level so it can run in a worker isolate: decoding a full page on the UI
+/// thread made every save pause the screen.
+Uint8List _thumbnail(Uint8List jpegBytes) {
+  final decoded = img.decodeImage(jpegBytes);
+  if (decoded == null) return jpegBytes;
+  final thumb = img.copyResize(
+    decoded,
+    width: decoded.width >= decoded.height ? 360 : (360 * decoded.width / decoded.height).round(),
+  );
+  return img.encodeJpg(thumb, quality: 80);
 }

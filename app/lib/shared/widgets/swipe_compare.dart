@@ -133,8 +133,8 @@ class _SwipeCompareState extends State<SwipeCompare> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final backdrop = isDark ? AppColors.chalkCard : AppColors.ink.withValues(alpha: 0.04);
+    final pal = context.col;
+    final backdrop = pal.pill;
     return LayoutBuilder(
       builder: (context, constraints) {
         final beforeSize = _beforeSize;
@@ -182,7 +182,7 @@ class _SwipeCompareState extends State<SwipeCompare> {
                       left: constraints.maxWidth * _position - 1,
                       top: 0,
                       bottom: 0,
-                      child: Container(width: 2.5, color: AppColors.blush),
+                      child: Container(width: 2.5, color: pal.accent),
                     ),
                     Positioned(
                       left: constraints.maxWidth * _position - 22,
@@ -191,22 +191,22 @@ class _SwipeCompareState extends State<SwipeCompare> {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: AppColors.card,
+                          color: pal.card,
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.ink, width: 1.4),
+                          border: Border.all(color: pal.ink, width: 1.4),
                         ),
-                        child: const Icon(Icons.compare_arrows, color: AppColors.ink, size: 22),
+                        child: Icon(Icons.compare_arrows, color: pal.ink, size: 22),
                       ),
                     ),
                     Positioned(
                       left: 12,
                       top: 12,
-                      child: _label(widget.beforeLabel),
+                      child: _label(context, widget.beforeLabel),
                     ),
                     Positioned(
                       right: 12,
                       top: 12,
-                      child: _label(widget.afterLabel, filled: true),
+                      child: _label(context, widget.afterLabel, filled: true),
                     ),
                   ],
                 ),
@@ -243,15 +243,15 @@ class _SwipeCompareState extends State<SwipeCompare> {
     return Rect.fromLTRB(left, top, right, bottom);
   }
 
-  Widget _label(String text, {bool filled = false}) => Container(
+  Widget _label(BuildContext context, String text, {bool filled = false}) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: filled ? AppColors.berry : AppColors.pill,
+          color: filled ? context.col.primary : context.col.pill,
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(
           text,
-          style: AppType.body(13, color: filled ? Colors.white : AppColors.ink, weight: 500),
+          style: AppType.body(13, color: filled ? Colors.white : context.col.ink, weight: 500),
         ),
       );
 }

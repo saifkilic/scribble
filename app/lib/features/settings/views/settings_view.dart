@@ -40,8 +40,8 @@ class SettingsView extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Dark uses a black background with the same berry accent.',
-                    style: AppType.caption(AppColors.inkSecondary),
+                    'Dark uses a near-black background with the same crimson accent.',
+                    style: AppType.caption(context.col.secondary),
                   ),
                 ],
               ),
@@ -84,7 +84,7 @@ class SettingsView extends StatelessWidget {
                   ),
                   Text(
                     'Higher values shoot sooner once the page stops moving.',
-                    style: AppType.caption(AppColors.inkSecondary),
+                    style: AppType.caption(context.col.secondary),
                   ),
                   const SizedBox(height: 8),
                   _SwitchRow(
@@ -114,7 +114,7 @@ class SettingsView extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.sd_storage_outlined, size: 18, color: AppColors.berry),
+                      Icon(Icons.sd_storage_outlined, size: 18, color: context.col.primary),
                       const SizedBox(width: 8),
                       Text('Used on this phone', style: AppType.label()),
                       const Spacer(),
@@ -124,7 +124,7 @@ class SettingsView extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     'Scans, boards and stickers live in the app-private folder. Nothing is uploaded.',
-                    style: AppType.caption(AppColors.inkSecondary),
+                    style: AppType.caption(context.col.secondary),
                   ),
                   const SizedBox(height: 12),
                   SecondaryButton(
@@ -137,10 +137,10 @@ class SettingsView extends StatelessWidget {
                     onPressed: controller.busy.value
                         ? null
                         : () => _confirmDelete(context, controller),
-                    icon: const Icon(Icons.delete_forever_outlined, color: AppColors.error, size: 18),
+                    icon: Icon(Icons.delete_forever_outlined, color: context.col.danger, size: 18),
                     label: Text(
                       'Delete everything',
-                      style: AppType.body(14, color: AppColors.error, weight: 600),
+                      style: AppType.body(14, color: context.col.danger, weight: 600),
                     ),
                   ),
                 ],
@@ -152,7 +152,7 @@ class SettingsView extends StatelessWidget {
               onTap: () => Get.toNamed(AppRoutes.privacy),
               child: Row(
                 children: [
-                  const Icon(Icons.lock_outline, color: AppColors.berry, size: 22),
+                  Icon(Icons.lock_outline, color: context.col.primary, size: 22),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -160,11 +160,11 @@ class SettingsView extends StatelessWidget {
                       children: [
                         Text('How Scribbl handles your data', style: AppType.label()),
                         const SizedBox(height: 2),
-                        Text(AppConstants.privacyLine, style: AppType.caption(AppColors.inkSecondary)),
+                        Text(AppConstants.privacyLine, style: AppType.caption(context.col.secondary)),
                       ],
                     ),
                   ),
-                  const Icon(Icons.chevron_right, color: AppColors.inkSecondary),
+                  Icon(Icons.chevron_right, color: context.col.secondary),
                 ],
               ),
             ),
@@ -172,7 +172,7 @@ class SettingsView extends StatelessWidget {
             Center(
               child: Text(
                 '${AppConstants.appName} ${AppConstants.version}',
-                style: AppType.caption(AppColors.inkSecondary),
+                style: AppType.caption(context.col.secondary),
               ),
             ),
           ],
@@ -196,7 +196,7 @@ class SettingsView extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete', style: TextStyle(color: AppColors.error)),
+            child: Text('Delete', style: TextStyle(color: context.col.danger)),
           ),
         ],
       ),
@@ -242,7 +242,7 @@ class _SwitchRow extends StatelessWidget {
             children: [
               Text(label, style: AppType.label()),
               const SizedBox(height: 2),
-              Text(description, style: AppType.caption(AppColors.inkSecondary)),
+              Text(description, style: AppType.caption(context.col.secondary)),
             ],
           ),
         ),

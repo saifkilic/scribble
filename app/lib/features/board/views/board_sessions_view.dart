@@ -32,7 +32,7 @@ class BoardSessionsView extends StatelessWidget {
       ),
       body: Obx(() {
         if (controller.loading.value) {
-          return const Center(child: CircularProgressIndicator(color: AppColors.berry));
+          return Center(child: CircularProgressIndicator(color: context.col.primary));
         }
         final boards = controller.boards;
         return ListView(
@@ -76,21 +76,21 @@ class _PendingBanner extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: AppCard(
-        color: AppColors.berrySoft,
-        borderColor: AppColors.berry,
+        color: context.col.primarySoft,
+        borderColor: context.col.primary,
         child: Row(
           children: [
-            const Icon(Icons.photo_camera_back_outlined, color: AppColors.berry),
+            Icon(Icons.photo_camera_back_outlined, color: context.col.primary),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 'New snapshot ready. Add it to a board, or start a new one.',
-                style: AppType.body(13, color: AppColors.ink),
+                style: AppType.body(13, color: context.col.ink),
               ),
             ),
             IconButton(
               tooltip: 'Discard snapshot',
-              icon: const Icon(Icons.close, size: 18, color: AppColors.ink),
+              icon: Icon(Icons.close, size: 18, color: context.col.ink),
               onPressed: controller.discardPending,
             ),
           ],
@@ -118,7 +118,7 @@ class _EmptyBoards extends StatelessWidget {
           Text(
             'Point the camera at a whiteboard, save the first shot, then come back as it fills up.',
             textAlign: TextAlign.center,
-            style: AppType.body(14, color: AppColors.inkSecondary),
+            style: AppType.body(14, color: context.col.secondary),
           ),
           const SizedBox(height: 20),
           PrimaryButton(label: 'Start a board', icon: Icons.add, onPressed: onCreate),
@@ -149,10 +149,10 @@ class _BoardCard extends StatelessWidget {
               width: 64,
               height: 64,
               child: last != null && File(last.imagePath).existsSync()
-                  ? Image.file(File(last.imagePath), fit: BoxFit.cover)
+                  ? Image.file(File(last.imagePath), fit: BoxFit.cover, cacheWidth: 192)
                   : Container(
-                      color: AppColors.berrySoft,
-                      child: const Icon(Icons.dashboard_outlined, color: AppColors.berry),
+                      color: context.col.primarySoft,
+                      child: Icon(Icons.dashboard_outlined, color: context.col.primary),
                     ),
             ),
           ),
@@ -166,7 +166,7 @@ class _BoardCard extends StatelessWidget {
                 Text(
                   '${board.shotCount} ${board.shotCount == 1 ? 'snapshot' : 'snapshots'}'
                   ' · ${DateFormat('d MMM, HH:mm').format(board.createdAt)}',
-                  style: AppType.caption(AppColors.inkSecondary),
+                  style: AppType.caption(context.col.secondary),
                 ),
               ],
             ),
@@ -174,7 +174,7 @@ class _BoardCard extends StatelessWidget {
           if (pending != null)
             IconButton(
               tooltip: 'Add this snapshot',
-              icon: const Icon(Icons.add_photo_alternate_outlined, color: AppColors.berry),
+              icon: Icon(Icons.add_photo_alternate_outlined, color: context.col.primary),
               onPressed: controller.busy.value ? null : () => controller.addCapture(pending, board),
             ),
           PopupMenuButton<String>(
@@ -211,12 +211,12 @@ class _NewBoardDialogState extends State<_NewBoardDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: AppColors.card,
-      title: Text('Name this board', style: AppType.display(26, color: AppColors.ink)),
+      backgroundColor: context.col.card,
+      title: Text('Name this board', style: AppType.display(26, color: context.col.ink)),
       content: TextField(
         controller: _text,
         autofocus: true,
-        style: AppType.body(15, color: AppColors.ink),
+        style: AppType.body(15, color: context.col.ink),
         decoration: const InputDecoration(hintText: 'Physics revision'),
         onSubmitted: (value) => Navigator.of(context).pop(value),
       ),

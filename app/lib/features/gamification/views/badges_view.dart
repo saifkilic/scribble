@@ -18,7 +18,7 @@ class BadgesView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Progress')),
       body: Obx(() {
-        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final pal = context.col;
         final unlocked = game.badges.where((badge) => badge.isUnlocked).length;
         return ListView(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
@@ -31,8 +31,8 @@ class BadgesView extends StatelessWidget {
                       Container(
                         width: 64,
                         height: 64,
-                        decoration: const BoxDecoration(
-                          color: AppColors.berry,
+                        decoration: BoxDecoration(
+                          color: pal.primary,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
@@ -54,14 +54,14 @@ class BadgesView extends StatelessWidget {
                               child: LinearProgressIndicator(
                                 value: game.levelProgress,
                                 minHeight: 8,
-                                backgroundColor: isDark ? AppColors.chalkBorder : AppColors.divider,
-                                color: AppColors.berry,
+                                backgroundColor: pal.divider,
+                                color: pal.primary,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               '${game.xpIntoLevel} / ${AppConstants.xpPerLevel} XP to the next level',
-                              style: AppType.caption(AppColors.inkSecondary),
+                              style: AppType.caption(pal.secondary),
                             ),
                           ],
                         ),
@@ -71,16 +71,16 @@ class BadgesView extends StatelessWidget {
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      const Icon(Icons.local_fire_department_outlined, size: 18, color: AppColors.berry),
+                      Icon(Icons.local_fire_department_outlined, size: 18, color: pal.primary),
                       const SizedBox(width: 6),
                       Text(
                         game.streak.value <= 1
                             ? 'Scan tomorrow to start a streak'
                             : '${game.streak.value}-day streak',
-                        style: AppType.body(13, color: AppColors.inkSecondary),
+                        style: AppType.body(13, color: pal.secondary),
                       ),
                       const Spacer(),
-                      Text('${game.xp.value} XP total', style: AppType.caption(AppColors.inkSecondary)),
+                      Text('${game.xp.value} XP total', style: AppType.caption(pal.secondary)),
                     ],
                   ),
                 ],
@@ -91,7 +91,7 @@ class BadgesView extends StatelessWidget {
               children: [
                 Text('Badges', style: AppType.display(26)),
                 const Spacer(),
-                Text('$unlocked / ${game.badges.length}', style: AppType.caption(AppColors.inkSecondary)),
+                Text('$unlocked / ${game.badges.length}', style: AppType.caption(pal.secondary)),
               ],
             ),
             const SizedBox(height: 8),
@@ -113,7 +113,7 @@ class BadgesView extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 18),
-            Center(child: Squig(mood: SquigMood.proud, size: 72, color: isDark ? AppColors.chalkText : AppColors.ink)),
+            Center(child: Squig(mood: SquigMood.proud, size: 72, color: pal.ink)),
           ],
         );
       }),
@@ -136,20 +136,18 @@ class _BadgeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final pal = context.col;
     return Opacity(
       opacity: unlocked ? 1 : 0.55,
       child: AppCard(
         padding: const EdgeInsets.all(12),
-        color: unlocked
-            ? (isDark ? AppColors.chalkCard : Colors.white)
-            : (isDark ? AppColors.chalkCard : AppColors.paper),
+        color: unlocked ? pal.card : pal.paper,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(
               unlocked ? Icons.military_tech : Icons.lock_outline,
-              color: unlocked ? AppColors.berry : AppColors.inkSecondary,
+              color: unlocked ? pal.primary : pal.secondary,
               size: 24,
             ),
             const SizedBox(height: 8),
@@ -158,7 +156,7 @@ class _BadgeTile extends StatelessWidget {
             Expanded(
               child: Text(
                 unlocked ? description : progress,
-                style: AppType.caption(AppColors.inkSecondary),
+                style: AppType.caption(pal.secondary),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
               ),

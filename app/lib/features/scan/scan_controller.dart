@@ -51,6 +51,7 @@ class ScanController extends GetxController {
   int _steadyFrames = 0;
   bool _detecting = false;
   bool _streaming = false;
+  DateTime _lastFrameAt = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastAutoAt = DateTime.fromMillisecondsSinceEpoch(0);
 
   CameraController? get camera => _camera.controller;
@@ -118,17 +119,29 @@ class ScanController extends GetxController {
 
   void _onFrame(CameraImage frame) {
     if (_detecting || !_detectable || capturing.value) return;
+    // About eight looks a second is enough to lock onto a page; skipping the
+    // frames in between keeps the preview smooth and the phone cool.
+    final now = DateTime.now();
+    if (now.difference(_lastFrameAt) < const Duration(milliseconds: 110)) return;
+    _lastFrameAt = now;
     _detecting = true;
     _detect(frame).whenComplete(() => _detecting = false);
   }
 
   Future<void> _detect(CameraImage frame) async {
-    final small = frameToImage(frame, targetLongSide: PipelineParams.detectLongSide);
+    final small = frameToLuma(frame, targetLongSide: PipelineParams.detectLongSide);
     if (small == null) return;
     try {
-      final live = await _pipeline.detectLive(encodeFrame(small));
-      detection.value = live;
+      final live = await _pipeline.detectLive(small);
       sharpness.value = live.sharpness;
+      // The overlay only redraws when the page really moved.
+      final before = detection.value;
+      final moved = before.corners == null ||
+          live.corners == null ||
+          live.corners!.maxCornerDelta(before.corners!) > 0.4;
+      if (moved || (live.confidence - before.confidence).abs() > 0.01) {
+        detection.value = live;
+      }
 
       final current = live.corners;
       if (current == null || live.confidence < PipelineParams.detectMinConfidence) {

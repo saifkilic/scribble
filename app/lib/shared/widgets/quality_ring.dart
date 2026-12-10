@@ -22,9 +22,10 @@ class QualityRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.col;
     final color = switch (score) {
-      >= 45 => AppColors.blush,
-      _ => AppColors.warning,
+      >= 45 => pal.accent,
+      _ => pal.warning,
     };
     return SizedBox(
       width: size,
@@ -38,9 +39,7 @@ class QualityRing extends StatelessWidget {
             progress: value,
             color: color,
             strokeWidth: strokeWidth,
-            trackColor: Theme.of(context).brightness == Brightness.dark
-                ? AppColors.chalkBorder
-                : AppColors.berrySoft,
+            trackColor: pal.primarySoft,
           ),
           child: Center(
             child: Column(
@@ -48,7 +47,7 @@ class QualityRing extends StatelessWidget {
               children: [
                 Text('${(value * 100).round()}', style: AppType.number(size * 0.32)),
                 if (label != null)
-                  Text(label!, style: AppType.caption(AppColors.inkSecondary)),
+                  Text(label!, style: AppType.caption(pal.secondary)),
               ],
             ),
           ),
@@ -119,8 +118,8 @@ class MetricBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final track = isDark ? AppColors.chalkBorder : AppColors.divider;
+    final pal = context.col;
+    final track = pal.divider;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -129,7 +128,7 @@ class MetricBar extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: AppType.body(13, color: isDark ? AppColors.chalkSecondary : AppColors.inkSecondary),
+                style: AppType.body(13, color: pal.secondary),
               ),
             ),
             Text('${value.round()}', style: AppType.body(13, weight: 600)),
@@ -145,7 +144,7 @@ class MetricBar extends StatelessWidget {
                 widthFactor: (value / 100).clamp(0.0, 1.0),
                 child: Container(
                   height: 6,
-                  color: highlight ? AppColors.warning : AppColors.berry,
+                  color: highlight ? pal.warning : pal.primary,
                 ),
               ),
             ],

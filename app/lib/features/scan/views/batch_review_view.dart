@@ -48,7 +48,7 @@ class BatchReviewView extends StatelessWidget {
                   Text(
                     'There are no pages in this batch.',
                     textAlign: TextAlign.center,
-                    style: AppType.body(15, color: AppColors.inkSecondary),
+                    style: AppType.body(15, color: context.col.secondary),
                   ),
                   const SizedBox(height: 16),
                   SecondaryButton(
@@ -73,15 +73,15 @@ class BatchReviewView extends StatelessWidget {
                     style: AppType.display(28),
                   ),
                   const Spacer(),
-                  Text(status, style: AppType.caption(AppColors.inkSecondary)),
+                  Text(status, style: AppType.caption(context.col.secondary)),
                 ],
               ),
             ),
             if (processing)
-              const LinearProgressIndicator(
+              LinearProgressIndicator(
                 minHeight: 3,
-                color: AppColors.blush,
-                backgroundColor: AppColors.berrySoft,
+                color: context.col.accent,
+                backgroundColor: context.col.primarySoft,
               ),
             Expanded(
               child: GridView.builder(
@@ -102,7 +102,7 @@ class BatchReviewView extends StatelessWidget {
                       fit: StackFit.expand,
                       children: [
                         ColoredBox(
-                          color: AppColors.pill,
+                          color: context.col.pill,
                           child: Image.memory(bytes, fit: BoxFit.cover),
                         ),
                         if (page.pending)
@@ -182,7 +182,7 @@ class BatchReviewView extends StatelessWidget {
                       child: Text(
                         'Tap × to drop a page. Pages that could not be cleaned stay out of the PDF.',
                         textAlign: TextAlign.center,
-                        style: AppType.caption(AppColors.inkSecondary),
+                        style: AppType.caption(context.col.secondary),
                       ),
                     ),
                   SecondaryButton(

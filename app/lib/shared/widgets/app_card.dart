@@ -24,9 +24,9 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final surface = color ?? (isDark ? AppColors.chalkCard : AppColors.card);
-    final border = borderColor ?? (isDark ? AppColors.chalkBorder : AppColors.cardBorder);
+    final pal = context.col;
+    final surface = color ?? pal.card;
+    final border = borderColor ?? pal.border;
     final content = Container(
       padding: padding,
       decoration: BoxDecoration(
@@ -72,10 +72,10 @@ class PrimaryButton extends StatelessWidget {
       child: FilledButton(
         onPressed: enabled ? onPressed : null,
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.berry,
+          backgroundColor: context.col.primary,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.berrySoft,
-          disabledForegroundColor: AppColors.berry,
+          disabledBackgroundColor: context.col.primarySoft,
+          disabledForegroundColor: context.col.primary,
           elevation: 0,
           shape: const StadiumBorder(),
           textStyle: AppType.button(),
@@ -116,16 +116,16 @@ class SecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final foreground = isDark ? AppColors.chalkText : AppColors.ink;
+    final pal = context.col;
+    final foreground = pal.ink;
     return SizedBox(
       height: 52,
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           foregroundColor: foreground,
-          backgroundColor: isDark ? AppColors.chalkCard : Colors.white,
-          side: BorderSide(color: isDark ? AppColors.chalkText : AppColors.ink, width: 1.4),
+          backgroundColor: pal.card,
+          side: BorderSide(color: pal.ink, width: 1.4),
           shape: const StadiumBorder(),
           textStyle: AppType.body(15, color: foreground, weight: 600),
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -162,15 +162,15 @@ class PillChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final background = active
-        ? AppColors.berry
+        ? AppColors.cameraChipActive
         : onCamera
             ? Colors.white.withValues(alpha: 0.18)
-            : AppColors.berrySoft;
+            : context.col.primarySoft;
     final foreground = active
         ? Colors.white
         : onCamera
             ? Colors.white
-            : AppColors.ink;
+            : context.col.ink;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -213,9 +213,7 @@ class PaperTexture extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       painter: _DotPainter(
-        color: Theme.of(context).brightness == Brightness.dark
-            ? Colors.white.withValues(alpha: 0.03)
-            : AppColors.ink.withValues(alpha: 0.03),
+        color: context.col.ink.withValues(alpha: 0.03),
       ),
       child: child,
     );

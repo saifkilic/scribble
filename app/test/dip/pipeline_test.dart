@@ -37,8 +37,8 @@ void main() {
     expect(result.frameWidth, greaterThan(0));
     expect(result.frameHeight, greaterThan(0));
     expect(result.frameWidth, lessThanOrEqualTo(PipelineParams.detectLongSide));
-    expect(result.edgeImage.width, result.frameWidth);
-    expect(result.edgeImage.height, result.frameHeight);
+    expect(result.edgeImage!.width, result.frameWidth);
+    expect(result.edgeImage!.height, result.frameHeight);
     expect(result.confidence, inInclusiveRange(0, 1));
     if (result.quad != null) {
       expect(result.quad!.area(), greaterThan(0));

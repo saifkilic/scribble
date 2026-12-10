@@ -110,7 +110,7 @@ class _Preview extends StatelessWidget {
       final camera = controller.camera;
       if (controller.preparing.value) {
         return const Center(
-          child: CircularProgressIndicator(color: AppColors.berry, strokeWidth: 2.5),
+          child: CircularProgressIndicator(color: AppColors.cameraShutter, strokeWidth: 2.5),
         );
       }
       if (camera == null || !camera.value.isInitialized) {
@@ -160,7 +160,7 @@ class _Preview extends StatelessWidget {
               Container(
                 color: Colors.white.withValues(alpha: 0.08),
                 child: const Center(
-                  child: CircularProgressIndicator(color: AppColors.berry),
+                  child: CircularProgressIndicator(color: AppColors.cameraShutter),
                 ),
               ),
           ],
@@ -197,7 +197,7 @@ class _StatusChip extends StatelessWidget {
           Icon(
             controller.locked.value ? Icons.check_circle : Icons.center_focus_weak,
             size: 14,
-            color: controller.locked.value ? AppColors.chalkSuccess : Colors.white70,
+            color: controller.locked.value ? AppColors.cameraOutline : Colors.white70,
           ),
           const SizedBox(width: 6),
           Text(label, style: AppType.caption(Colors.white)),
@@ -218,7 +218,7 @@ class _PagePill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.blush,
+        color: AppColors.cameraChipActive,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -406,7 +406,7 @@ class _ModeSwitcher extends StatelessWidget {
                     width: 6,
                     height: 6,
                     decoration: BoxDecoration(
-                      color: option == mode ? AppColors.blush : Colors.transparent,
+                      color: option == mode ? AppColors.cameraShutter : Colors.transparent,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -443,7 +443,9 @@ class _RoundAction extends StatelessWidget {
         width: 50,
         height: 50,
         decoration: BoxDecoration(
-          color: highlighted ? AppColors.blush : Colors.white.withValues(alpha: 0.18),
+          color: highlighted
+              ? AppColors.cameraChipActive
+              : Colors.white.withValues(alpha: 0.18),
           shape: BoxShape.circle,
         ),
         child: Icon(icon, size: 22, color: Colors.white),
@@ -499,7 +501,7 @@ class _Shutter extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: controller.capturing.value ? Colors.white54 : AppColors.blush,
+              color: controller.capturing.value ? Colors.white54 : AppColors.cameraShutter,
             ),
             child: controller.capturing.value
                 ? const Padding(

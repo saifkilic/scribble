@@ -29,14 +29,14 @@ class XRayView extends StatelessWidget {
               child: Text(
                 'This scan has no stored pipeline steps.',
                 textAlign: TextAlign.center,
-                style: AppType.body(15, color: AppColors.inkSecondary),
+                style: AppType.body(15, color: context.col.secondary),
               ),
             ),
           );
         }
         final stage = controller.stages[controller.index.value.clamp(0, controller.stages.length - 1)];
         final quality = controller.quality.value;
-        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final pal = context.col;
         return Column(
           children: [
             Expanded(
@@ -48,11 +48,9 @@ class XRayView extends StatelessWidget {
             ),
             Container(
               decoration: BoxDecoration(
-                color: isDark ? AppColors.chalkCard : AppColors.card,
+                color: pal.card,
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-                border: Border(
-                  top: BorderSide(color: isDark ? AppColors.chalkBorder : AppColors.cardBorder),
-                ),
+                border: Border(top: BorderSide(color: pal.border)),
               ),
               child: SafeArea(
                 top: false,
@@ -86,7 +84,7 @@ class XRayView extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
                       child: Text(
                         stage.explanation,
-                        style: AppType.body(14, color: AppColors.inkSecondary),
+                        style: AppType.body(14, color: pal.secondary),
                       ),
                     ),
                     Padding(
@@ -115,7 +113,7 @@ class XRayView extends StatelessWidget {
                                   children: [
                                     Text('Score · ${quality.grade}', style: AppType.label()),
                                     const SizedBox(height: 2),
-                                    Text(quality.tip, style: AppType.caption(AppColors.inkSecondary)),
+                                    Text(quality.tip, style: AppType.caption(pal.secondary)),
                                   ],
                                 ),
                               ),
@@ -174,17 +172,14 @@ class _MetaChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final pal = context.col;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.chalkBorder : AppColors.paper,
+        color: pal.pill,
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(
-        label,
-        style: AppType.caption(isDark ? AppColors.chalkSecondary : AppColors.inkSecondary),
-      ),
+      child: Text(label, style: AppType.caption(pal.secondary)),
     );
   }
 }

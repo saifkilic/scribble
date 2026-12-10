@@ -24,7 +24,7 @@ class LibraryView extends StatelessWidget {
       appBar: AppBar(title: const Text('Library')),
       body: Obx(() {
         if (controller.loading.value) {
-          return const Center(child: CircularProgressIndicator(color: AppColors.berry));
+          return Center(child: CircularProgressIndicator(color: context.col.primary));
         }
         final groups = controller.grouped;
         return Column(
@@ -39,9 +39,7 @@ class LibraryView extends StatelessWidget {
                   isDense: true,
                   prefixIcon: const Icon(Icons.search, size: 20),
                   filled: true,
-                  fillColor: Theme.of(context).brightness == Brightness.dark
-                      ? AppColors.chalkCard
-                      : Colors.white,
+                  fillColor: context.col.card,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(999),
                     borderSide: BorderSide(color: Theme.of(context).dividerColor),
@@ -129,7 +127,7 @@ class _EmptyLibrary extends StatelessWidget {
             Text(
               'Scanned pages and stickers show up here. They never leave your phone.',
               textAlign: TextAlign.center,
-              style: AppType.body(14, color: AppColors.inkSecondary),
+              style: AppType.body(14, color: context.col.secondary),
             ),
           ],
         ),
@@ -146,7 +144,7 @@ class _ScanTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final thumb = scan.thumbPath ?? scan.processedPath;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final pal = context.col;
     return GestureDetector(
       onTap: () => Get.toNamed(AppRoutes.detail, arguments: scan),
       child: Column(
@@ -155,9 +153,9 @@ class _ScanTile extends StatelessWidget {
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: isDark ? AppColors.chalkCard : AppColors.card,
+                color: pal.card,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: isDark ? AppColors.chalkBorder : AppColors.cardBorder),
+                border: Border.all(color: pal.border),
               ),
               clipBehavior: Clip.antiAlias,
               child: Stack(
@@ -165,9 +163,13 @@ class _ScanTile extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(8),
-                    child: File(thumb).existsSync()
-                        ? Image.file(File(thumb), fit: BoxFit.contain)
-                        : const SizedBox.shrink(),
+                    // cacheWidth keeps grid scrolling from decoding full pages.
+                    child: Image.file(
+                      File(thumb),
+                      fit: BoxFit.contain,
+                      cacheWidth: 320,
+                      errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+                    ),
                   ),
                   if (scan.quality != null)
                     Positioned(
@@ -176,12 +178,12 @@ class _ScanTile extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                         decoration: BoxDecoration(
-                          color: AppColors.berrySoft,
+                          color: pal.primarySoft,
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
                           '${scan.score}',
-                          style: AppType.body(11, color: AppColors.ink, weight: 600),
+                          style: AppType.body(11, color: pal.primary, weight: 600),
                         ),
                       ),
                     ),
@@ -198,7 +200,7 @@ class _ScanTile extends StatelessWidget {
           ),
           Text(
             DateFormat('HH:mm').format(scan.createdAt),
-            style: AppType.body(11, color: AppColors.inkSecondary),
+            style: AppType.body(11, color: pal.secondary),
           ),
         ],
       ),

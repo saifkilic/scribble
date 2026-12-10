@@ -58,7 +58,7 @@ class _OnboardingViewState extends State<OnboardingView> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: _finish,
-                child: Text('Skip', style: AppType.body(15, color: AppColors.inkSecondary)),
+                child: Text('Skip', style: AppType.body(15, color: context.col.secondary)),
               ),
             ),
             Expanded(
@@ -81,11 +81,11 @@ class _OnboardingViewState extends State<OnboardingView> {
                                 Container(
                                   width: 196,
                                   height: 196,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.card,
+                                  decoration: BoxDecoration(
+                                    color: context.col.card,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: Icon(card.icon, size: 84, color: AppColors.berry),
+                                  child: Icon(card.icon, size: 84, color: context.col.primary),
                                 ),
                                 const SizedBox(height: 18),
                                 if (index == 2)
@@ -93,7 +93,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                                 if (index == 0)
                                   Text(
                                     'before  \u2192  after',
-                                    style: AppType.caption(AppColors.inkSecondary),
+                                    style: AppType.caption(context.col.secondary),
                                   ),
                               ],
                             ),
@@ -109,7 +109,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                         Text(
                           card.body,
                           textAlign: TextAlign.center,
-                          style: AppType.body(15, color: AppColors.inkSecondary),
+                          style: AppType.body(15, color: context.col.secondary),
                         ),
                         const SizedBox(height: 24),
                       ],
@@ -128,7 +128,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                     width: i == _page ? 22 : 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: i == _page ? AppColors.blush : AppColors.pill,
+                      color: i == _page ? context.col.accent : context.col.pill,
                       borderRadius: BorderRadius.circular(999),
                     ),
                   ),

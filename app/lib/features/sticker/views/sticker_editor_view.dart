@@ -33,7 +33,7 @@ class StickerEditorView extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.error_outline, color: AppColors.error, size: 40),
+                    Icon(Icons.error_outline, color: context.col.danger, size: 40),
                     const SizedBox(height: 12),
                     Text(error, textAlign: TextAlign.center, style: AppType.body(15)),
                     const SizedBox(height: 16),
@@ -59,7 +59,7 @@ class StickerEditorView extends StatelessWidget {
                   painter: _CheckerPainter(),
                   child: Center(
                     child: result == null
-                        ? const CircularProgressIndicator(color: AppColors.berry)
+                        ? CircularProgressIndicator(color: context.col.primary)
                         : Padding(
                             padding: const EdgeInsets.all(20),
                             child: Stack(
@@ -105,7 +105,7 @@ class StickerEditorView extends StatelessWidget {
                     result == null
                         ? 'Cutting the drawing out…'
                         : 'Ink covers ${(result.inkRatio * 100).round()}% of the drawing.',
-                    style: AppType.caption(AppColors.inkSecondary),
+                    style: AppType.caption(context.col.secondary),
                   ),
                 ],
               ),

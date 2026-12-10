@@ -67,6 +67,13 @@ Plane lumaPlane(img.Image image) {
   final plane = Plane(image.width, image.height);
   final values = plane.values;
   final data = image.data;
+  if (data is img.ImageDataUint8 && image.numChannels == 1) {
+    final bytes = data.data;
+    for (var i = 0; i < values.length; i++) {
+      values[i] = bytes[i].toDouble();
+    }
+    return plane;
+  }
   if (data is img.ImageDataUint8 && image.numChannels >= 3) {
     final bytes = data.data;
     final channels = image.numChannels;
